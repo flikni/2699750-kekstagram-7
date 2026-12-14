@@ -1,6 +1,7 @@
 
 import { loadPhotos } from './api.js';
 import { renderThumbnails } from './thumbnail.js';
+import { initFilters } from './filter.js';
 
 const picturesSection = document.querySelector('.pictures');
 
@@ -18,6 +19,11 @@ const loadGallery = () => {
   loadPhotos()
     .then((photos) => {
       renderThumbnails(photos);
+
+      initFilters(photos);
+
+      document.querySelector('.img-filters')
+        .classList.remove('img-filters--inactive');
     })
     .catch(() => {
       showLoadError();

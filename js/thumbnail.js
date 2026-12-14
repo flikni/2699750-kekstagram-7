@@ -51,6 +51,14 @@ const renderThumbnails = (photosData) => {
   picturesContainer.append(fragment);
 };
 
+const clearThumbnails = () => {
+  const thumbnails = picturesContainer.querySelectorAll('.picture');
+
+  thumbnails.forEach((thumbnail) => {
+    thumbnail.remove();
+  });
+};
+
 picturesContainer.addEventListener('click', onPicturesContainerClick);
 
-export { renderThumbnails };
+export { renderThumbnails, clearThumbnails };
