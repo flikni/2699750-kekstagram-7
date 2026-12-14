@@ -1,5 +1,6 @@
-
 import { isEscapeKey } from './util.js';
+import { uploadPhoto } from './api.js';
+import { showSuccessMessage, showErrorMessage } from './message.js';
 
 const HASHTAG_LIMIT = 5;
 const HASHTAG_MAX_SYMBOLS = 20;
@@ -89,6 +90,7 @@ const effectsList = photoForm.querySelector('.effects__list');
 const effectLevelContainer = photoForm.querySelector('.img-upload__effect-level');
 const effectLevelSlider = photoForm.querySelector('.effect-level__slider');
 const effectLevelValue = photoForm.querySelector('.effect-level__value');
+const submitButton = photoForm.querySelector('.img-upload__submit');
 
 const validator = new Pristine(photoForm, PRISTINE_SETTINGS);
 
@@ -251,7 +253,10 @@ const closeEditorModal = () => {
 };
 
 function handleEscapePress(event) {
-  if (!isEscapeKey(event)) {
+  if (
+    !isEscapeKey(event) ||
+    document.querySelector('.error, .success')
+  ) {
     return;
   }
 
@@ -281,18 +286,35 @@ const handleFileChange = () => {
   }
 };
 
-const handleCloseClick = () => {
+const handleCloseClick = (evt) => {
+  evt.preventDefault();
   closeEditorModal();
 };
 
+
 const handleFormSubmit = (event) => {
-  const isValid = validator.validate();
+  event.preventDefault();
 
-  if (!isValid) {
-    event.preventDefault();
+  if (!validator.validate()) {
+    return;
   }
-};
 
+  const formData = new FormData(photoForm);
+
+  submitButton.disabled = true;
+
+  uploadPhoto(formData)
+    .then(() => {
+      closeEditorModal();
+      showSuccessMessage();
+    })
+    .catch(() => {
+      showErrorMessage();
+    })
+    .finally(() => {
+      submitButton.disabled = false;
+    });
+};
 
 fileChooser.addEventListener('change', handleFileChange);
 closeButton.addEventListener('click', handleCloseClick);

@@ -1,5 +1,4 @@
-import { createPhotos } from './data.js';
-import { renderThumbnails } from './thumbnail.js';
+import { loadGallery } from './gallery.js';
 import './form.js';
-const photos = createPhotos();
-renderThumbnails(photos);
+
+loadGallery();
